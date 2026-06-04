@@ -1,0 +1,59 @@
+<section id="ea">
+  <div class="slabel"><span class="b ba">A</span> Sistemas de Ecuaciones Lineales</div>
+  <h2>Red de Distribución de Carburantes — La Paz y El Alto</h2>
+  <p class="sdesc">La planta de Senkata (El Alto) y las rutas hacia La Paz forman la red crítica de abastecimiento. Durante los bloqueos de mayo–junio 2026, la autopista La Paz–El Alto quedó cortada, y la ruta hacia Oruro (principal vía de aprovisionamiento) también bloqueada. Modelamos el sistema Ax=b que representa cómo distribuir el stock disponible entre las tres zonas de La Paz ante restricciones reales.</p>
+  <div class="rnote"><strong>Datos reales jun 2026:</strong> 1.200 cisternas con combustible varadas en carreteras. Cámara de Transporte La Paz reporta pérdidas de USD 720.000/día. La autopista La Paz–El Alto, el puente Lipari (Zona Sur) y 21 puntos en el departamento de La Paz están bloqueados. Senkata opera con capacidad reducida al no recibir crudo desde el oriente.</div>
+  <div class="panel">
+    <div class="ptitle"><span>Sistema de distribución — 3 plantas × 3 zonas (miles de L/día)</span><span class="sub">Ax = b</span></div>
+    <div style="overflow-x:auto;">
+      <table style="border-collapse:collapse;margin-bottom:1rem;">
+        <thead><tr>
+          <th style="font-family:var(--mono);font-size:.6rem;color:var(--muted);padding:.35rem .5rem;">Planta</th>
+          <th style="font-family:var(--mono);font-size:.6rem;color:var(--accent);padding:.35rem .5rem;">El Alto/Norte</th>
+          <th style="font-family:var(--mono);font-size:.6rem;color:var(--accent);padding:.35rem .5rem;">Miraflores/Centro</th>
+          <th style="font-family:var(--mono);font-size:.6rem;color:var(--accent);padding:.35rem .5rem;">Calacoto/Sur</th>
+          <th style="font-family:var(--mono);font-size:.6rem;color:var(--red);padding:.35rem .5rem;">Demanda (miles L)</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="font-family:var(--mono);font-size:.65rem;color:var(--muted);padding:.28rem .5rem;">Senkata (El Alto)</td>
+            <td><input type="number" id="a11" value="5" style="width:65px;margin:0;padding:.32rem;"></td>
+            <td><input type="number" id="a12" value="2" style="width:65px;margin:0;padding:.32rem;"></td>
+            <td><input type="number" id="a13" value="1" style="width:65px;margin:0;padding:.32rem;"></td>
+            <td><input type="number" id="b1" value="85" style="width:75px;margin:0;padding:.32rem;"></td></tr>
+          <tr><td style="font-family:var(--mono);font-size:.65rem;color:var(--muted);padding:.28rem .5rem;">Palmasola / Oruro</td>
+            <td><input type="number" id="a21" value="1" style="width:65px;margin:0;padding:.32rem;"></td>
+            <td><input type="number" id="a22" value="4" style="width:65px;margin:0;padding:.32rem;"></td>
+            <td><input type="number" id="a23" value="2" style="width:65px;margin:0;padding:.32rem;"></td>
+            <td><input type="number" id="b2" value="55" style="width:75px;margin:0;padding:.32rem;"></td></tr>
+          <tr><td style="font-family:var(--mono);font-size:.65rem;color:var(--muted);padding:.28rem .5rem;">Planta Sur (Achocalla)</td>
+            <td><input type="number" id="a31" value="1" style="width:65px;margin:0;padding:.32rem;"></td>
+            <td><input type="number" id="a32" value="1" style="width:65px;margin:0;padding:.32rem;"></td>
+            <td><input type="number" id="a33" value="5" style="width:65px;margin:0;padding:.32rem;"></td>
+            <td><input type="number" id="b3" value="40" style="width:75px;margin:0;padding:.32rem;"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Tolerancia</label><input type="number" id="tolA" value="0.0001" step="0.00001"></div>
+      <div class="fg"><label>Máx. Iteraciones</label><input type="number" id="maxA" value="100"></div>
+      <div class="fg"><label>Factor SOR (ω)</label><input type="number" id="omega" value="1.25" step="0.05" min="0.1" max="2"></div>
+    </div>
+    <div class="mselector" id="msA">
+      <button class="mb active" onclick="selM('msA',this,'jacobi',mA)">Jacobi</button>
+      <button class="mb" onclick="selM('msA',this,'gauss',mA)">Gauss-Seidel</button>
+      <button class="mb" onclick="selM('msA',this,'sor',mA)">SOR</button>
+      <button class="mb" onclick="selM('msA',this,'lu',mA)">Descomp. LU</button>
+      <button class="mb" onclick="selM('msA',this,'cg',mA)">Grad. Conjugado</button>
+    </div>
+    <div class="bgrp">
+      <button class="btn bp" onclick="solveA()">Resolver Sistema</button>
+      <button class="btn br" onclick="bloqueoA()">⚠ Simular bloqueo Senkata–El Alto (crisis jun 2026)</button>
+    </div>
+  </div>
+  <div id="rA" class="rbox"></div>
+  <div class="twrap" id="twA"><table class="data-table" id="tbA"></table></div>
+  <div class="chart-wrap" id="cwA"><canvas id="chA"></canvas></div>
+  <div id="agA" class="agrid"></div>
+  <div class="interp" id="intA"><strong>Interpretación:</strong> <span id="intAt"></span></div>
+  <div class="panel" style="margin-top:1.3rem;"><div class="ptitle"><span>Pseudocódigo</span></div><div class="algo" id="algoA">// Selecciona un método y resuelve.</div></div>
+</section>

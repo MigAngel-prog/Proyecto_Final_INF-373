@@ -1,0 +1,38 @@
+<section id="ec">
+  <div class="slabel"><span class="b bc">C</span> Interpolación</div>
+  <h2>Curva de Precios — Mercado Rodríguez, La Paz (Ene 2025 – Jun 2026)</h2>
+  <p class="sdesc">El Mercado Rodríguez es el principal centro de abasto de La Paz. Se usan datos reales mensuales verificados (Defensoría del Pueblo, RTVU, Red Uno) para reconstruir la curva continua de precios usando Lagrange, Newton (diferencias divididas) y Splines cúbicos.</p>
+  <div class="rnote red"><strong>Datos reales verificados Mercado Rodríguez 2025–2026:</strong> Tomate: Bs 3 → Bs 15/libra durante bloqueos jun 2026 (×5). Carne de res pulpa: Bs 60 → Bs 100/kg (jun 2026). Pollo: escasez total jun 2026. Pimentón: Bs 5 → Bs 18. Papa (cuarta): Bs 18 → Bs 25. Inflación alimentaria Bolivia: pico 37,79% en jun 2025. Canasta básica (24 productos/semana/5 personas): Bs 314 (ago 2024) → Bs 424 (jun 2025) → estimado Bs 600+ (jun 2026 con bloqueos).</div>
+  <div class="panel">
+    <div class="ptitle"><span>Datos de precios reales — La Paz 2025–2026 (editables)</span><span class="sub">Mes → Precio</span></div>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem;">
+      <button class="btn bs" onclick="loadP('tomate')">🍅 Tomate (Bs/libra)</button>
+      <button class="btn bs" onclick="loadP('carne')">🥩 Carne res (Bs/kg)</button>
+      <button class="btn bs" onclick="loadP('papa')">🥔 Papa (Bs/arroba)</button>
+      <button class="btn bs" onclick="loadP('aceite')">🫙 Aceite (Bs/litro)</button>
+      <button class="btn bs" onclick="loadP('canasta')">🛒 Canasta básica (Bs/semana)</button>
+    </div>
+    <div id="pLabel" style="font-family:var(--mono);font-size:.68rem;color:var(--accent);margin-bottom:.7rem;">Tomate (Bs/libra) — Mercado Rodríguez La Paz 2025–2026</div>
+    <div class="frow" id="priceInputs"></div>
+    <div class="frow" style="margin-top:.5rem;">
+      <div class="fg"><label>Estimar precio en mes:</label><input type="number" id="queryM" value="17" min="1" max="18"></div>
+    </div>
+    <div class="mselector" id="msC">
+      <button class="mb active" onclick="selM('msC',this,'lagrange',mC)">Lagrange</button>
+      <button class="mb" onclick="selM('msC',this,'newton',mC)">Newton (Dif. Divididas)</button>
+      <button class="mb" onclick="selM('msC',this,'spline',mC)">Splines Cúbicos</button>
+      <button class="mb" onclick="selM('msC',this,'all',mC)">Comparar los 3</button>
+    </div>
+    <div class="bgrp"><button class="btn bp" onclick="solveC()">Interpolar Curva de Precios</button></div>
+  </div>
+  <div id="rC" class="rbox"></div>
+  <div class="chart-wrap" id="cwC" style="height:300px;"><canvas id="chC"></canvas></div>
+  <div class="twrap" id="twC"><table class="data-table" id="tbC"></table></div>
+  <div class="interp" id="intC"><strong>Interpretación:</strong> <span id="intCt"></span></div>
+  <div class="panel" style="margin-top:1.3rem;"><div class="ptitle"><span>Pseudocódigo — Interpolación</span></div>
+  <div class="algo">Lagrange: P(x) = Σᵢ yᵢ · ∏ⱼ≠ᵢ (x−xⱼ)/(xᵢ−xⱼ)
+Newton:   Diferencias divididas: D[i][j]=(D[i+1][j-1]-D[i][j-1])/(x[i+j]-x[i])
+          P(x) = d₀ + d₁(x-x₀) + d₂(x-x₀)(x-x₁) + ...
+Splines:  Polinomio cúbico Sᵢ(x)=aᵢ+bᵢΔx+cᵢΔx²+dᵢΔx³ por tramo
+          Sistema tridiagonal garantiza C², sin oscilaciones de Runge</div></div>
+</section>

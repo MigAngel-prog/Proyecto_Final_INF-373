@@ -1,0 +1,36 @@
+<section id="ef">
+  <div class="slabel"><span class="b bf">F</span> Sistemas Mal Condicionados</div>
+  <h2>Rumores, Pánico de Compra y Colapso de la Red — La Paz 2026</h2>
+  <p class="sdesc">En enero 2026, la sola circulación en redes sociales de rumores de "cerco a La Paz" generó compras masivas de pánico en supermercados. En mayo 2026, el bloqueo de solo 21 puntos en La Paz fue suficiente para dejar a la ciudad sin productos. El número de condición κ(A) explica matemáticamente por qué sistemas frágiles colapsan ante perturbaciones mínimas.</p>
+  <div class="rnote red"><strong>Datos reales jun 2026:</strong> Erbol reportó que rumores en redes sobre "cerco de alimentos" vaciaron mercados de La Paz en horas. El combustible llegó a Bs 35/L en el mercado negro (precio oficial Bs 6,96: factor ×5). Carne de res: Bs 60 → Bs 100/kg en días. Estos saltos corresponden matemáticamente a sistemas con κ >> 1.</div>
+  <div class="panel">
+    <div class="ptitle"><span>Análisis de sensibilidad — Red de distribución La Paz</span></div>
+    <div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.9rem;">
+      <button class="btn bs" onclick="copiarDeA()">Copiar desde Escenario A</button>
+      <button class="btn br" onclick="usarMalCond()">Usar sistema casi singular (crisis real)</button>
+    </div>
+    <div class="fg" style="margin-bottom:.9rem;"><label>Nivel de rumor / perturbación</label>
+      <select id="fNivel">
+        <option value="0.02">Bajo — 2% (WhatsApp local)</option>
+        <option value="0.05" selected>Medio — 5% (noticias locales)</option>
+        <option value="0.15">Alto — 15% (marcha anunciada)</option>
+        <option value="0.40">Pánico — 40% (bloqueo confirmado autopista)</option>
+        <option value="0.80">Extremo — 80% (cerco total, jun 2026)</option>
+      </select>
+    </div>
+    <div id="fMatDisp" style="font-family:var(--mono);font-size:.7rem;color:var(--muted);padding:.7rem;background:var(--bg);border-radius:4px;margin-bottom:.9rem;"></div>
+    <div class="bgrp"><button class="btn bp" onclick="solveF()">Analizar Impacto del Rumor</button></div>
+  </div>
+  <div id="rF" class="rbox"></div>
+  <div class="chart-wrap" id="cwF"><canvas id="chF"></canvas></div>
+  <div class="twrap" id="twF"><table class="data-table" id="tbF"></table></div>
+  <div class="interp" id="intF"><strong>Interpretación:</strong> <span id="intFt"></span></div>
+  <div class="panel" style="margin-top:1.3rem;"><div class="ptitle"><span>Pseudocódigo — Número de Condición</span></div>
+  <div class="algo">κ(A) = ‖A‖∞ · ‖A⁻¹‖∞      [norma infinito: ‖M‖∞ = max_i Σⱼ |mᵢⱼ|]
+Interpretación práctica:
+  κ < 10      → Sistema robusto (rumores no lo afectan significativamente)
+  10 < κ < 100 → Moderado (rumores del 15% generan cambios notables)
+  κ > 100     → Mal condicionado (sistema frágil — crisis real Bolivia 2026)
+  κ > 1000    → Muy mal condicionado (colapso ante cualquier perturbación)
+Cota teórica: ‖Δx‖/‖x‖ ≤ κ(A) · ‖Δb‖/‖b‖</div></div>
+</section>

@@ -1,0 +1,43 @@
+<section id="eg">
+  <div class="slabel"><span class="b bg2">G</span> EDO — Sistema Diferencial</div>
+  <h2>Modelo NMD de Descontento Social — La Paz/El Alto, Mayo–Junio 2026</h2>
+  <p class="sdesc">El sistema NMD modela la propagación del descontento. Los parámetros por defecto están calibrados para reproducir la dinámica real de mayo–junio 2026: inicio con ~25.000 manifestantes (COB), escalada rápida por contagio social, y presión de renuncia al presidente Paz. Comparamos RK4 y Heun.</p>
+  <div class="rnote red"><strong>Datos reales may–jun 2026:</strong> 1 may: COB declara paro general. 4 may: indígenas amazónicos llegan a La Paz (28 días de marcha). 14 may: explosivos cerca del Palacio Quemado. 25 may: miles de vecinos, mineros, campesinos marchan en La Paz. 25 may: ONU expresa preocupación por violencia. 28 may: Iglesia y Legislativo convocan diálogo. 2 jun: emergencia sanitaria. Sectores: COB, transportistas, cooperativistas, maestros urbanos y rurales, grupos indígenas, evistas (seguidores de Evo Morales). La Paz catalogada como "bajo cerco".</div>
+  <div class="panel">
+    <div class="ptitle"><span>Parámetros calibrados — La Paz Metropolitana, Mayo 2026</span><span class="sub">N'=−aNM+bD | M'=aNM−cMD | D'=kM−rD</span></div>
+    <div class="frow">
+      <div class="fg"><label>N₀ — Ciudadanos neutrales iniciales</label><input type="number" id="gN0" value="1180000"></div>
+      <div class="fg"><label>M₀ — Manifestantes el 1 May 2026</label><input type="number" id="gM0" value="25000"></div>
+      <div class="fg"><label>D₀ — Mediadores (gobierno/iglesia)</label><input type="number" id="gD0" value="300"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>a — Tasa de contagio del descontento</label><input type="number" id="gA" value="0.0000022" step="0.0000001"></div>
+      <div class="fg"><label>b — Retorno a neutralidad</label><input type="number" id="gB" value="0.03" step="0.001"></div>
+      <div class="fg"><label>c — Efectividad del diálogo</label><input type="number" id="gC" value="0.0006" step="0.0001"></div>
+      <div class="fg"><label>k — Reacción mediadora institucional</label><input type="number" id="gK" value="0.004" step="0.001"></div>
+      <div class="fg"><label>r — Desgaste de mediadores</label><input type="number" id="gR" value="0.018" step="0.001"></div>
+      <div class="fg"><label>Días a simular (desde 1 May 2026)</label><input type="number" id="gDias" value="60"></div>
+      <div class="fg"><label>Paso h</label><input type="number" id="gH" value="0.25" step="0.1"></div>
+    </div>
+    <div class="mselector" id="msG">
+      <button class="mb active" onclick="selM('msG',this,'rk4',mG)">RK4</button>
+      <button class="mb" onclick="selM('msG',this,'heun',mG)">Heun</button>
+      <button class="mb" onclick="selM('msG',this,'all',mG)">Comparar RK4 vs Heun</button>
+    </div>
+    <div class="bgrp">
+      <button class="btn bp" onclick="solveG({})">▶ Simular Dinámica Social</button>
+      <button class="btn br" onclick="solveG({D0:0})">⚠ Sin mediadores (14 May: explosivos)</button>
+      <button class="btn bs" onclick="solveG({c5:true})">✓ Diálogo efectivo (28 May: Iglesia+Legislativo)</button>
+      <button class="btn bs" onclick="solveG({post:true})">🕊 Post-acuerdo (reducción del conflicto)</button>
+    </div>
+  </div>
+  <div id="rG" class="rbox"></div>
+  <div class="chart-wrap" id="cwG" style="height:320px;"><canvas id="chG"></canvas></div>
+  <div class="twrap" id="twG"><table class="data-table" id="tbG"></table></div>
+  <div class="interp" id="intG"><strong>Interpretación:</strong> <span id="intGt"></span></div>
+  <div class="panel" style="margin-top:1.3rem;"><div class="ptitle"><span>Pseudocódigo — Sistema de EDOs (RK4)</span></div>
+  <div class="algo">Vector y=[N,M,D]  f(y)=[-a·N·M+b·D,  a·N·M-c·M·D,  k·M-r·D]
+k1=f(y)   k2=f(y+h/2·k1)   k3=f(y+h/2·k2)   k4=f(y+h·k3)
+y_nuevo = y + (h/6)·(k1 + 2k2 + 2k3 + k4)
+Restricción física: N,M,D ≥ 0   N+M ≤ Población_total</div></div>
+</section>

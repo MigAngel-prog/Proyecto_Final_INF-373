@@ -1,0 +1,45 @@
+<section id="eb">
+  <div class="slabel"><span class="b bb">B</span> Ecuaciones Diferenciales Ordinarias</div>
+  <h2>Vaciado de Reservas de Combustible — Senkata, El Alto (2025–2026)</h2>
+  <p class="sdesc">Con 1.200 cisternas varadas y la autopista cortada, el flujo de entrada a Senkata colapsó. Modelamos R'(t) = entrada − consumo con los parámetros reales de la crisis. Los datos por defecto corresponden a la situación durante el bloqueo de mayo–junio 2026.</p>
+  <div class="rnote red"><strong>Datos reales verificados:</strong> Durante los bloqueos de mayo 2026, la entrada de combustible a La Paz cayó hasta un 20% de lo normal. La gasolina llegó a venderse en Bs 35/litro en el mercado negro (precio oficial: Bs 6,96). Hospitales reportaron escasez de oxígeno medicinal. Familias enviaban alimentos por avión desde Cochabamba.</div>
+  <div class="panel">
+    <div class="ptitle"><span>Parámetros — Planta Senkata, El Alto · Bloqueos 2026</span><span class="sub">R'(t) = entrada(t) − consumo(t)</span></div>
+    <div class="frow">
+      <div class="fg"><label>Reserva inicial R₀ (litros)</label><input type="number" id="R0" value="2800000"></div>
+      <div class="fg"><label>Entrada normal (L/día)</label><input type="number" id="entNorm" value="180000"></div>
+      <div class="fg"><label>Entrada con bloqueo (L/día)</label><input type="number" id="entBloqueo" value="36000"></div>
+      <div class="fg"><label>Consumo base La Paz (L/día)</label><input type="number" id="consBase" value="260000"></div>
+      <div class="fg"><label>Factor pánico compra (×consumo)</label><input type="number" id="panico" value="1.6" step="0.1" min="1" max="3"></div>
+      <div class="fg"><label>Día inicio del bloqueo</label><input type="number" id="diaBloqueo" value="5"></div>
+      <div class="fg"><label>Días a simular</label><input type="number" id="diasB" value="35"></div>
+      <div class="fg"><label>Paso h (días)</label><input type="number" id="hB" value="0.5" step="0.1" min="0.1"></div>
+      <div class="fg"><label>Nivel crítico alerta (litros)</label><input type="number" id="critB" value="400000"></div>
+    </div>
+    <div class="mselector" id="msB">
+      <button class="mb" onclick="selM('msB',this,'euler',mB)">Euler</button>
+      <button class="mb" onclick="selM('msB',this,'heun',mB)">Heun</button>
+      <button class="mb" onclick="selM('msB',this,'rk4',mB)">RK4</button>
+      <button class="mb active" onclick="selM('msB',this,'all',mB)">Comparar 3 métodos</button>
+    </div>
+    <div class="bgrp">
+      <button class="btn bp" onclick="solveB()">Simular Reservas</button>
+      <button class="btn br" onclick="document.getElementById('entBloqueo').value=0;solveB()">⚠ Bloqueo total (entrada=0)</button>
+      <button class="btn bs" onclick="document.getElementById('panico').value=1.0;document.getElementById('entBloqueo').value=180000;solveB()">✓ Sin bloqueo (normal)</button>
+    </div>
+  </div>
+  <div id="rB" class="rbox"></div>
+  <div class="chart-wrap" id="cwB" style="height:300px;"><canvas id="chB"></canvas></div>
+  <div class="twrap" id="twB"><table class="data-table" id="tbB"></table></div>
+  <div class="interp" id="intB"><strong>Interpretación:</strong> <span id="intBt"></span></div>
+  <div class="panel" style="margin-top:1.3rem;"><div class="ptitle"><span>Pseudocódigo — Métodos ODE</span></div>
+  <div class="algo">Euler:  R[i+1] = R[i] + h·f(t[i], R[i])
+Heun:   k1 = f(t, R)  k2 = f(t+h, R+h·k1)
+        R[i+1] = R[i] + (h/2)·(k1+k2)
+RK4:    k1=f(t,R)  k2=f(t+h/2, R+h/2·k1)
+        k3=f(t+h/2, R+h/2·k2)  k4=f(t+h, R+h·k3)
+        R[i+1] = R[i] + (h/6)·(k1+2k2+2k3+k4)
+f(t,R) = entrada(t) − consumo_efectivo(t)
+  entrada(t) = entNorm si t < diaBloqueo, sino entBloqueo
+  consumo(t) = consBase × factor_pánico</div></div>
+</section>

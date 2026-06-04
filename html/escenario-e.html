@@ -1,0 +1,64 @@
+<section id="ee">
+  <div class="slabel"><span class="b be">E</span> Raíces de Ecuaciones</div>
+  <h2>Umbrales Críticos — ¿Cuándo colapsa el sistema? (2025–2026)</h2>
+  <p class="sdesc">Tres umbrales reales extraídos de la crisis boliviana 2025–2026: el mes en que el gasto familiar agota el ingreso, el flujo mínimo de importación para evitar desabastecimiento en La Paz, y el número de manifestantes que hace irreversible el conflicto social.</p>
+  <div class="rnote red"><strong>Contexto real:</strong> Con precios subiendo y el bloqueo, las familias paceñas agotaron sus ahorros en semanas. Bolivia necesita importar un mínimo de combustible que no puede garantizar por falta de divisas (déficit USD 300M). El 1 de mayo 2026 bastaron pocos focos de protesta para desencadenar el paro general: el umbral social se cruzó rápidamente.</div>
+  <div class="panel">
+    <div class="ptitle"><span>Selecciona el umbral a calcular</span></div>
+    <div class="tabs">
+      <div class="tab active" onclick="swTabE(this,'te1')">Gasto vs Ingreso familiar</div>
+      <div class="tab" onclick="swTabE(this,'te2')">Importación mínima diésel</div>
+      <div class="tab" onclick="swTabE(this,'te3')">Umbral conflicto social</div>
+    </div>
+    <div class="tc active" id="te1">
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:.9rem;">f(t) = Gasto_acumulado(t) − Ingreso_familiar = 0 <br>Precio semanal de la canasta crece según datos reales 2025–2026.</p>
+      <div class="frow">
+        <div class="fg"><label>Canasta inicial (Bs/semana)</label><input type="number" id="e1p0" value="314.25"></div>
+        <div class="fg"><label>Tasa de aumento semanal (%)</label><input type="number" id="e1tasa" value="3.2"></div>
+        <div class="fg"><label>Ingreso mensual (Bs)</label><input type="number" id="e1ing" value="3300"></div>
+      </div>
+    </div>
+    <div class="tc" id="te2">
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:.9rem;">f(r) = r − consumo_efectivo = 0 <br>¿Cuántos L/día debe garantizar Bolivia para La Paz sin entrar en crisis?</p>
+      <div class="frow">
+        <div class="fg"><label>Consumo base La Paz (L/día)</label><input type="number" id="e2c" value="260000"></div>
+        <div class="fg"><label>Factor demanda de pánico</label><input type="number" id="e2f" value="1.60" step="0.01"></div>
+      </div>
+    </div>
+    <div class="tc" id="te3">
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:.9rem;">f(M) = a·N·M − c·M·D = 0 <br>Punto de inflexión: número de manifestantes donde el conflicto se masifica irreversiblemente (modelo NMD).</p>
+      <div class="frow">
+        <div class="fg"><label>Tasa contagio a (crisis 2026)</label><input type="number" id="e3a" value="0.0000022" step="0.0000001"></div>
+        <div class="fg"><label>Población neutral N</label><input type="number" id="e3N" value="1200000"></div>
+        <div class="fg"><label>Efectividad diálogo c</label><input type="number" id="e3c" value="0.0008" step="0.0001"></div>
+        <div class="fg"><label>Mediadores D activos</label><input type="number" id="e3D" value="150"></div>
+      </div>
+    </div>
+    <div style="margin-top:1.3rem;">
+      <div class="frow">
+        <div class="fg"><label>Extremo a</label><input type="number" id="eA" value="0"></div>
+        <div class="fg"><label>Extremo b</label><input type="number" id="eB" value="20"></div>
+        <div class="fg"><label>Tolerancia</label><input type="number" id="eTol" value="0.0001" step="0.00001"></div>
+        <div class="fg"><label>Máx. iter.</label><input type="number" id="eMax" value="50"></div>
+      </div>
+      <div class="mselector" id="msE">
+        <button class="mb active" onclick="selM('msE',this,'bis',mE)">Bisección</button>
+        <button class="mb" onclick="selM('msE',this,'nr',mE)">Newton-Raphson</button>
+        <button class="mb" onclick="selM('msE',this,'sec',mE)">Secante</button>
+        <button class="mb" onclick="selM('msE',this,'all',mE)">Comparar los 3</button>
+      </div>
+      <div class="bgrp"><button class="btn bp" onclick="solveE()">Encontrar Umbral Crítico</button></div>
+    </div>
+  </div>
+  <div id="rE" class="rbox"></div>
+  <div class="chart-wrap" id="cwE"><canvas id="chE"></canvas></div>
+  <div class="twrap" id="twE"><table class="data-table" id="tbE"></table></div>
+  <div class="interp" id="intE"><strong>Interpretación:</strong> <span id="intEt"></span></div>
+  <div class="panel" style="margin-top:1.3rem;"><div class="ptitle"><span>Pseudocódigo — Búsqueda de Raíces</span></div>
+  <div class="algo">Bisección:      c = (a+b)/2
+                si f(a)·f(c)<0 → b=c; sino → a=c   [Error = |b-a|/2]
+Newton-Raphson: xₙ₊₁ = xₙ - f(xₙ)/f'(xₙ)   [f' numérica Δ=1e-6]
+                Convergencia cuadrática: eₙ₊₁ ≈ C·eₙ²
+Secante:        xₙ₊₁ = xₙ - f(xₙ)·(xₙ-xₙ₋₁)/(f(xₙ)-f(xₙ₋₁))
+                Convergencia superlineal: p≈1.618 (número áureo)</div></div>
+</section>
